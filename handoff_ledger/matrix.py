@@ -215,7 +215,7 @@ def decide(inp: HandoffInput) -> Decision:
             decision_source=DecisionSource.MATRIX_RULE,
             explanation=(
                 "Read failed across an opaque transport/TLS boundary (e.g., HTTP 525 / ssl_handshake_failed). "
-                "Preserve earlier_attempt_id, reconcile read-only, and do not resend."
+                "Preserve earlier_attempt_id (if available), reconcile read-only, and do not resend."
             ),
         )
     if inp.evidence_grade == EvidenceGrade.INVISIBLE_NOT_ABSENT:

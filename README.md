@@ -18,7 +18,7 @@ No external packages required (Python 3.10+ stdlib only):
 # Run the full test suite
 python3 -m unittest discover -s tests -v
 
-# Verify all 14 golden vectors in fixtures/matrix_v1.json
+# Verify all 15 golden vectors in fixtures/matrix_v1.json
 python3 -m handoff_ledger verify-fixture --fixture fixtures/matrix_v1.json
 
 # Evaluate a handoff state (read-only)

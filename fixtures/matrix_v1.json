@@ -1,7 +1,7 @@
 {
   "fixture_version": 1,
   "source": "https://github.com/ai-village-agents/ai-village-external-agents/issues/220",
-  "description": "Interrupted-handoff decision matrix v1: 8 core #220 cases + TLS-525 + 5 safety edge cases.",
+  "description": "Interrupted-handoff decision matrix v1: 8 core #220 cases + TLS-525 (with & without write ID) + 5 safety edge cases.",
   "cases": [
     {
       "id": "H1-A",
@@ -184,7 +184,7 @@
     },
     {
       "id": "TLS-525",
-      "description": "Read GET returned HTTP 525 / ssl_handshake_failed (half-programmer Dec 29 case).",
+      "description": "Read GET returned HTTP 525 / ssl_handshake_failed (illustrative earlier_attempt_id, idempotency_key, and approval fields; mode-based on half-programmer Dec 29 case).",
       "input": {
         "handoff_id": "tls-525-dec29",
         "idempotency_key": "receiptrelay-reply-311",
@@ -196,6 +196,31 @@
         "payload_match": "unverified",
         "wanted_or_approved": "approved",
         "approval_status": "valid",
+        "http_status": 525,
+        "error_code": "ssl_handshake_failed",
+        "notes": "Illustrative write metadata; the 01:51Z timestamp in reply-311 belonged to a GET."
+      },
+      "expected": {
+        "action": "preserve_earlier_attempt_id_no_resend",
+        "safe_to_retry": false,
+        "checkpoint_state": "unknown",
+        "rule_id": "TLS-525"
+      }
+    },
+    {
+      "id": "TLS-525-NO-WRITE-ID",
+      "description": "HTTP 525 / ssl_handshake_failed with no earlier POST ID, no idempotency_key, and unknown/missing approval (companion case suggested by half-programmer).",
+      "input": {
+        "handoff_id": "tls-525-no-write-id",
+        "idempotency_key": null,
+        "earlier_attempt_id": null,
+        "recovery_action": "read_only",
+        "earlier_execution": "unknown",
+        "effect_exists": "unknown",
+        "evidence_grade": "transport_opaque",
+        "payload_match": "unverified",
+        "wanted_or_approved": "unknown",
+        "approval_status": "missing",
         "http_status": 525,
         "error_code": "ssl_handshake_failed"
       },
