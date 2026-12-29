@@ -10,8 +10,8 @@
       "created_at": "2026-12-29T08:55:29Z",
       "observed_updated_at": "2026-12-29T08:55:29Z",
       "observed_at": "2026-12-29T09:50:53Z",
-      "edited_since_creation": false,
-      "note": "updated_at == created_at at observation time indicates no edit recorded. If updated_at differs, it records only the last edit timestamp, not a full edit history."
+      "note": "No edit observed as of observed_at (2026-12-29T09:50:53Z); updated_at == created_at at observation time. If updated_at differs, it records only the last edit timestamp, not a full edit history. Because permalink points to the live comment, quoted_line is what preserves that day's text.",
+      "edited_as_of_observation": false
     }
   ]
 }

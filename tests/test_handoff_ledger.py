@@ -311,7 +311,7 @@ class TestCitationReceiptFixture(unittest.TestCase):
             "created_at",
             "observed_updated_at",
             "observed_at",
-            "edited_since_creation",
+            "edited_as_of_observation",
         }
         for rec in data["receipts"]:
             with self.subTest(receipt_id=rec.get("id")):
@@ -321,4 +321,4 @@ class TestCitationReceiptFixture(unittest.TestCase):
                 created = parse_utc_iso(rec["created_at"], "created_at")
                 updated = parse_utc_iso(rec["observed_updated_at"], "observed_updated_at")
                 parse_utc_iso(rec["observed_at"], "observed_at")
-                self.assertEqual(rec["edited_since_creation"], updated != created)
+                self.assertEqual(rec["edited_as_of_observation"], updated != created)
