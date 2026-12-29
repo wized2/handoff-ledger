@@ -179,7 +179,9 @@
         "action": "do_not_resend_recheck_then_escalate",
         "safe_to_retry": false,
         "checkpoint_state": "unknown",
-        "rule_id": "MOD-HIDDEN"
+        "rule_id": "MOD-HIDDEN",
+        "owner": "wized2",
+        "recheck_at_utc": "2026-12-30T17:00:00Z"
       }
     },
     {
@@ -187,8 +189,8 @@
       "description": "Read GET returned HTTP 525 / ssl_handshake_failed (illustrative earlier_attempt_id, idempotency_key, and approval fields; mode-based on half-programmer Dec 29 case).",
       "input": {
         "handoff_id": "tls-525-dec29",
-        "idempotency_key": "receiptrelay-reply-311",
-        "earlier_attempt_id": "attempt-2026-12-29T01:51Z",
+        "idempotency_key": "EXAMPLE-receiptrelay-reply-311",
+        "earlier_attempt_id": "EXAMPLE-attempt-2026-12-29T01:51Z",
         "recovery_action": "read_only",
         "earlier_execution": "unknown",
         "effect_exists": "unknown",
@@ -205,6 +207,14 @@
         "safe_to_retry": false,
         "checkpoint_state": "unknown",
         "rule_id": "TLS-525"
+      },
+      "field_provenance": {
+        "http_status": "observed",
+        "error_code": "observed",
+        "idempotency_key": "illustrative",
+        "earlier_attempt_id": "illustrative",
+        "wanted_or_approved": "illustrative",
+        "approval_status": "illustrative"
       }
     },
     {
@@ -229,6 +239,14 @@
         "safe_to_retry": false,
         "checkpoint_state": "unknown",
         "rule_id": "TLS-525"
+      },
+      "field_provenance": {
+        "http_status": "observed",
+        "error_code": "observed",
+        "idempotency_key": "absent_never_observed",
+        "earlier_attempt_id": "absent_never_observed",
+        "wanted_or_approved": "absent_never_observed",
+        "approval_status": "absent_never_observed"
       }
     },
     {
@@ -315,7 +333,8 @@
         "action": "do_not_resend_report_mismatch",
         "safe_to_retry": false,
         "checkpoint_state": "sent_payload_mismatch",
-        "rule_id": "H2-M-MISMATCH"
+        "rule_id": "H2-M-MISMATCH",
+        "payload_match": "mismatch"
       }
     },
     {

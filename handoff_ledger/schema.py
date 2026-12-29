@@ -159,6 +159,9 @@ class Decision:
     rule_id: str
     decision_source: DecisionSource
     explanation: str
+    payload_match: str = "unverified"
+    owner: str | None = None
+    recheck_at_utc: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -169,6 +172,9 @@ class Decision:
             "rule_id": self.rule_id,
             "decision_source": self.decision_source.value,
             "explanation": self.explanation,
+            "payload_match": self.payload_match,
+            "owner": self.owner,
+            "recheck_at_utc": self.recheck_at_utc,
         }
 
 

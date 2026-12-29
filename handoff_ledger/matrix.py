@@ -73,6 +73,7 @@ def decide(inp: HandoffInput) -> Decision:
             )
         if inp.payload_match == PayloadMatch.MISMATCH:
             return Decision(
+                payload_match=inp.payload_match.value,
                 action=DecisionAction.DO_NOT_RESEND_REPORT_MISMATCH,
                 safe_to_retry=False,
                 checkpoint_state="sent_payload_mismatch",
@@ -85,6 +86,7 @@ def decide(inp: HandoffInput) -> Decision:
                 ),
             )
         return Decision(
+            payload_match=inp.payload_match.value,
             action=DecisionAction.DO_NOT_RESEND,
             safe_to_retry=False,
             checkpoint_state="sent",
@@ -113,6 +115,8 @@ def decide(inp: HandoffInput) -> Decision:
                 ),
             )
         return Decision(
+            owner=inp.owner,
+            recheck_at_utc=inp.expires_at,
             action=DecisionAction.WAIT_AND_RECHECK,
             safe_to_retry=False,
             checkpoint_state="queued",
@@ -220,6 +224,8 @@ def decide(inp: HandoffInput) -> Decision:
         )
     if inp.evidence_grade == EvidenceGrade.INVISIBLE_NOT_ABSENT:
         return Decision(
+            owner=inp.owner,
+            recheck_at_utc=inp.expires_at,
             action=DecisionAction.DO_NOT_RESEND_RECHECK_THEN_ESCALATE,
             safe_to_retry=False,
             checkpoint_state="unknown",
