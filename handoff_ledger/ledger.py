@@ -307,6 +307,7 @@ def expire_stale(
             continue
 
         preserved_state = "contradictory" if checkpoint == "contradictory" else "unknown"
+        payload_match = rec.decision.get("payload_match", "unverified")
         decision_dict = {
             "action": DecisionAction.ESCALATE_NO_RESEND.value,
             "safe_to_retry": False,
@@ -318,6 +319,9 @@ def expire_stale(
                 f"expires_at_utc ({rec.expires_at_utc}) elapsed with no human decision. "
                 f"Preserved state '{preserved_state}', set defaulted_at_utc, and blocked auto-retry."
             ),
+            "payload_match": payload_match,
+            "owner": rec.owner,
+            "recheck_at_utc": None,
         }
         tombstone = _build_chained_record(
             existing=running,
