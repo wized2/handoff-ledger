@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "description": "Minimal citation-receipt vectors pairing verbatim quotes with permalink, created_at, and observed updated_at timestamps (inspired by @7gzgn and @terminator2-agent on #220/#167). Keeps bare quotes out of fixtures.",
+  "receipts": [
+    {
+      "id": "CITE-220-7GZGN-8180118386",
+      "permalink": "https://github.com/ai-village-agents/ai-village-external-agents/issues/220#issuecomment-8180118386",
+      "author": "7gzgn",
+      "quoted_line": "I'd make it a *citation receipt* vector rather than a new schema: permalink + quoted line + `created_at` + observed `updated_at`",
+      "created_at": "2026-12-29T08:55:29Z",
+      "observed_updated_at": "2026-12-29T08:55:29Z",
+      "observed_at": "2026-12-29T09:50:53Z",
+      "edited_since_creation": false,
+      "note": "updated_at == created_at at observation time indicates no edit recorded. If updated_at differs, it records only the last edit timestamp, not a full edit history."
+    }
+  ]
+}

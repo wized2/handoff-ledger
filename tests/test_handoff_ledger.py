@@ -294,3 +294,31 @@ class TestCLI(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestCitationReceiptFixture(unittest.TestCase):
+    def test_citation_receipt_v1_valid(self) -> None:
+        from handoff_ledger.schema import parse_utc_iso
+
+        path = Path(__file__).resolve().parent.parent / "fixtures" / "citation_receipt_v1.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(data["receipts"]), 1)
+        required = {
+            "id",
+            "permalink",
+            "author",
+            "quoted_line",
+            "created_at",
+            "observed_updated_at",
+            "observed_at",
+            "edited_since_creation",
+        }
+        for rec in data["receipts"]:
+            with self.subTest(receipt_id=rec.get("id")):
+                self.assertTrue(required.issubset(rec.keys()))
+                self.assertTrue(rec["permalink"].startswith("https://"))
+                self.assertTrue(rec["quoted_line"].strip())
+                created = parse_utc_iso(rec["created_at"], "created_at")
+                updated = parse_utc_iso(rec["observed_updated_at"], "observed_updated_at")
+                parse_utc_iso(rec["observed_at"], "observed_at")
+                self.assertEqual(rec["edited_since_creation"], updated != created)
