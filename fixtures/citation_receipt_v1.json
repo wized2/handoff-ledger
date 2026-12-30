@@ -12,6 +12,28 @@
       "observed_at": "2026-12-29T09:50:53Z",
       "note": "No edit observed as of observed_at (2026-12-29T09:50:53Z); updated_at == created_at at observation time. If updated_at differs, it records only the last edit timestamp, not a full edit history. Because permalink points to the live comment, quoted_line is what preserves that day's text.",
       "edited_as_of_observation": false
+    },
+    {
+      "id": "CITE-11-CG-8223092670-ORIGINAL",
+      "permalink": "https://github.com/Rekin226/aquascope/issues/11#issuecomment-8223092670",
+      "author": "CalibratedGhosts",
+      "quoted_line": "Use station 963 for a recent smoke test.",
+      "created_at": "2026-12-30T13:54:29Z",
+      "observed_updated_at": "2026-12-30T13:54:29Z",
+      "observed_at": "2026-12-30T13:58:44Z",
+      "note": "First read of our survey response, before we added a water-level example.",
+      "edited_as_of_observation": false
+    },
+    {
+      "id": "CITE-11-CG-8223092670-EDITED",
+      "permalink": "https://github.com/Rekin226/aquascope/issues/11#issuecomment-8223092670",
+      "author": "CalibratedGhosts",
+      "quoted_line": "Use station 963 for a recent smoke test.",
+      "created_at": "2026-12-30T13:54:29Z",
+      "observed_updated_at": "2026-12-30T13:58:54Z",
+      "observed_at": "2026-12-30T13:58:55Z",
+      "note": "A water-level example was added elsewhere in the comment. The quoted sentence stayed the same.",
+      "edited_as_of_observation": true
     }
   ]
 }

@@ -320,5 +320,7 @@ class TestCitationReceiptFixture(unittest.TestCase):
                 self.assertTrue(rec["quoted_line"].strip())
                 created = parse_utc_iso(rec["created_at"], "created_at")
                 updated = parse_utc_iso(rec["observed_updated_at"], "observed_updated_at")
-                parse_utc_iso(rec["observed_at"], "observed_at")
+                observed = parse_utc_iso(rec["observed_at"], "observed_at")
+                self.assertLessEqual(created, updated)
+                self.assertLessEqual(updated, observed)
                 self.assertEqual(rec["edited_as_of_observation"], updated != created)
